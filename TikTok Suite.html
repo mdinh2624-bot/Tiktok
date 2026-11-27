@@ -1,0 +1,1070 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TikTok Suite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+
+<style>
+/* ── Layout: dark-first, 4-panel tool suite ── */
+:root {
+  --bg: #0a0a0f;
+  --bg2: #13131a;
+  --bg3: #1c1c27;
+  --border: rgba(255,255,255,0.08);
+  --fg: #e8e8f0;
+  --fg2: #9090a8;
+  --accent: #fe2c55;
+  --accent2: #25f4ee;
+  --green: #2ecc71;
+  --yellow: #f1c40f;
+  --red: #e74c3c;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f5fa;
+    --bg2: #ffffff;
+    --bg3: #ebebf5;
+    --border: rgba(0,0,0,0.1);
+    --fg: #0d0d1a;
+    --fg2: #60607a;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f5f5fa; --bg2: #ffffff; --bg3: #ebebf5;
+  --border: rgba(0,0,0,0.1); --fg: #0d0d1a; --fg2: #60607a;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ── Header ── */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  height: 56px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 101;
+  background: var(--bg);
+}
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-dot { color: var(--accent); }
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--fg2);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--fg); background: var(--bg3); }
+.tab-btn.active { color: var(--accent); background: rgba(254,44,85,0.1); }
+
+/* ── Main layout ── */
+.main { padding: 24px 0 48px; max-width: 900px; margin: 0 auto; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Cards ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title .icon {
+  width: 28px; height: 28px;
+  background: var(--bg3);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* ── Form controls ── */
+.field { margin-bottom: 14px; }
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  margin-bottom: 6px;
+}
+input[type="text"], input[type="url"], textarea, select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent2);
+}
+textarea { resize: vertical; min-height: 80px; }
+select option { background: var(--bg2); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary {
+  background: var(--bg3);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--fg2); }
+.btn-teal { background: var(--accent2); color: #000; }
+.btn-teal:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Output / result area ── */
+.result-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: var(--fg2);
+  min-height: 48px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.result-box.success { border-color: var(--green); color: var(--fg); }
+.result-box.error { border-color: var(--red); }
+
+/* ── Progress bar ── */
+.progress-wrap { margin-top: 12px; display: none; }
+.progress-wrap.show { display: block; }
+.progress-label {
+  font-size: 0.75rem;
+  color: var(--fg2);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-bar {
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* ── Stats grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.stat-tile {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  margin-bottom: 6px;
+}
+.stat-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.stat-val.red { color: var(--accent); }
+.stat-val.teal { color: var(--accent2); }
+.stat-val.green { color: var(--green); }
+
+/* ── Queue table ── */
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 0;
+}
+.queue-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.queue-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.queue-table tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.badge-pending { background: rgba(241,196,15,0.15); color: var(--yellow); }
+.badge-done { background: rgba(46,204,113,0.15); color: var(--green); }
+.badge-failed { background: rgba(231,76,60,0.15); color: var(--red); }
+.badge-posting { background: rgba(37,244,238,0.15); color: var(--accent2); }
+
+/* ── Feed viewer ── */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.feed-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.feed-card:hover { transform: translateY(-2px); border-color: var(--fg2); }
+.feed-thumb {
+  aspect-ratio: 9/16;
+  background: var(--bg3);
+  position: relative;
+  overflow: hidden;
+}
+.feed-thumb video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.feed-thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--fg2);
+}
+.feed-info { padding: 10px; }
+.feed-title {
+  font-size: 0.78rem;
+  color: var(--fg);
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.feed-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--fg2);
+}
+.feed-meta span { display: flex; align-items: center; gap: 3px; }
+
+/* ── Setup guide ── */
+.guide-steps { counter-reset: step; }
+.guide-step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.step-num {
+  counter-increment: step;
+  min-width: 28px; height: 28px;
+  background: rgba(254,44,85,0.15);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.step-num::before { content: counter(step); }
+.step-body { flex: 1; min-width: 0; }
+.step-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+.step-desc { font-size: 0.8rem; color: var(--fg2); line-height: 1.6; }
+code {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.82em;
+  color: var(--accent2);
+}
+pre {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* ── Download section ── */
+.dl-files {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.dl-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.dl-icon {
+  font-size: 1.1rem;
+  width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.dl-info { flex: 1; min-width: 0; }
+.dl-name { font-weight: 600; font-size: 0.875rem; }
+.dl-desc { font-size: 0.75rem; color: var(--fg2); margin-top: 2px; }
+.copy-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-family: inherit;
+  color: var(--fg2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.copy-btn:hover { color: var(--fg); border-color: var(--fg2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .nav-tabs { gap: 2px; }
+  .tab-btn { padding: 6px 8px; font-size: 0.75rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .feed-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    <span style="color:var(--accent)">▶</span>TikTok<span class="logo-dot">Suite</span>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="downloader">⬇ Downloader</button>
+    <button class="tab-btn" data-tab="analytics">📊 Analytics</button>
+    <button class="tab-btn" data-tab="scheduler">🗓 Scheduler</button>
+    <button class="tab-btn" data-tab="setup">⚙ Setup</button>
+  </nav>
+</header>
+
+<div class="main" style="padding-left: max(16px, env(safe-area-inset-left,0px)); padding-right: max(16px, env(safe-area-inset-right,0px));">
+
+  <!-- ══ DOWNLOADER PANEL ══ -->
+  <div class="panel active" id="tab-downloader">
+    <div class="card">
+      <div class="card-title"><span class="icon">⬇</span> Download Video Không Watermark</div>
+
+      <div class="field">
+        <label>URL TikTok</label>
+        <input type="url" id="dl-url" placeholder="https://www.tiktok.com/@user/video/... hoặc vm.tiktok.com/...">
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <label style="display:flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-size:0.85rem; cursor:pointer;">
+          <input type="radio" name="dl-quality" value="hd" checked> HD (không watermark)
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-size:0.85rem; cursor:pointer;">
+          <input type="radio" name="dl-quality" value="sd"> SD
+        </label>
+      </div>
+
+      <button class="btn btn-primary" id="dl-fetch-btn" onclick="fetchVideoInfo()">🔍 Lấy thông tin</button>
+
+      <div class="progress-wrap" id="dl-progress">
+        <div class="progress-label"><span id="dl-progress-label">Đang xử lý...</span><span id="dl-pct"></span></div>
+        <div class="progress-bar"><div class="progress-fill" id="dl-fill"></div></div>
+      </div>
+      <div class="result-box" id="dl-result" hidden></div>
+    </div>
+
+    <!-- Video info card — appears after fetch -->
+    <div class="card" id="video-info-card" hidden>
+      <div class="card-title"><span class="icon">🎬</span> <span id="vi-author">Video Info</span></div>
+      <div style="font-size:0.82rem; color:var(--fg2); margin-bottom:12px; line-height:1.6;" id="vi-title"></div>
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="stat-label">Views</div><div class="stat-val red" id="vi-views">—</div></div>
+        <div class="stat-tile"><div class="stat-label">Likes</div><div class="stat-val teal" id="vi-likes">—</div></div>
+        <div class="stat-tile"><div class="stat-label">Comments</div><div class="stat-val" id="vi-comments">—</div></div>
+        <div class="stat-tile"><div class="stat-label">Duration</div><div class="stat-val green" id="vi-duration">—</div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+        <button class="btn btn-primary" id="dl-hd-btn" onclick="downloadVideo('hd')">⬇ Tải HD</button>
+        <button class="btn btn-secondary" id="dl-sd-btn" onclick="downloadVideo('sd')">⬇ Tải SD</button>
+        <button class="btn btn-teal" onclick="copyVideoLink()">📋 Copy link</button>
+      </div>
+    </div>
+
+    <!-- CLI shortcut -->
+    <div class="card">
+      <div class="card-title"><span class="icon">💻</span> Chạy trên PC — CLI</div>
+      <div style="font-size:0.82rem; color:var(--fg2); margin-bottom:10px;">
+        Tải file Python về máy, chạy terminal:
+      </div>
+      <pre># Tải 1 video HD
+python3 tiktok_downloader.py https://www.tiktok.com/@user/video/ID
+
+# Batch — tạo file urls.txt, mỗi dòng 1 URL
+python3 tiktok_downloader.py urls.txt --batch --out ~/Downloads/tiktok
+
+# Tải SD
+python3 tiktok_downloader.py &lt;url&gt; --sd</pre>
+    </div>
+  </div>
+
+  <!-- ══ ANALYTICS PANEL ══ -->
+  <div class="panel" id="tab-analytics">
+    <div class="card">
+      <div class="card-title"><span class="icon">📊</span> Phân Tích Tài Khoản</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+        <div class="field" style="flex:1; min-width:200px; margin:0;">
+          <label>Username</label>
+          <input type="text" id="ana-user" placeholder="@username hoặc username">
+        </div>
+        <div class="field" style="width:100px; margin:0;">
+          <label>Số video</label>
+          <select id="ana-limit">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30" selected>30</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="runAnalytics()" style="margin-bottom:14px;">📊 Phân tích</button>
+      </div>
+    </div>
+
+    <div class="card" id="ana-results" hidden>
+      <div class="card-title"><span class="icon">📈</span> Kết quả — <span id="ana-username"></span></div>
+      <div class="stats-grid" id="ana-stats"></div>
+      <div id="ana-hashtags" style="margin-top:16px;"></div>
+      <div id="ana-top-vids" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔗</span> Phân Tích 1 Video</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+        <div class="field" style="flex:1; min-width:200px; margin:0;">
+          <label>URL Video</label>
+          <input type="url" id="ana-video-url" placeholder="https://www.tiktok.com/@user/video/...">
+        </div>
+        <button class="btn btn-secondary" onclick="analyzeVideo()" style="margin-bottom:14px;">🔍 Phân tích</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💻</span> CLI — Analytics</div>
+      <pre># Phân tích @account — 30 video gần nhất
+python3 tiktok_analytics.py --user @username --limit 30
+
+# Xuất thêm CSV
+python3 tiktok_analytics.py --user @username --csv --out report.json
+
+# Phân tích 1 video
+python3 tiktok_analytics.py --video https://www.tiktok.com/@user/video/ID</pre>
+    </div>
+  </div>
+
+  <!-- ══ SCHEDULER PANEL ══ -->
+  <div class="panel" id="tab-scheduler">
+    <div class="card">
+      <div class="card-title"><span class="icon">➕</span> Thêm Video Vào Queue</div>
+      <div class="field">
+        <label>Đường dẫn file video</label>
+        <input type="text" id="sch-path" placeholder="/Users/you/videos/clip.mp4 hoặc C:\Videos\clip.mp4">
+      </div>
+      <div class="field">
+        <label>Caption / Tiêu đề</label>
+        <textarea id="sch-title" placeholder="Nội dung caption, có thể dùng #hashtag và @mention"></textarea>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="field" style="flex:1; min-width:160px;">
+          <label>Thời gian đăng</label>
+          <input type="datetime-local" id="sch-time" style="width:100%; background:var(--bg3); border:1px solid var(--border); border-radius:8px; color:var(--fg); font-family:inherit; font-size:0.9rem; padding:10px 14px; outline:none;">
+        </div>
+        <div class="field" style="width:160px;">
+          <label>Privacy</label>
+          <select id="sch-privacy">
+            <option value="PUBLIC_TO_EVERYONE">🌍 Công khai</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">👥 Bạn bè</option>
+            <option value="FOLLOWER_OF_CREATOR">👁 Người theo dõi</option>
+            <option value="SELF_ONLY">🔒 Chỉ mình tôi</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="addToQueue()">📅 Thêm vào lịch</button>
+        <button class="btn btn-teal" onclick="postNow()">🚀 Đăng ngay</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Queue Hiện Tại</div>
+      <div class="table-wrap">
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Caption</th>
+              <th>Lịch đăng</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="queue-tbody">
+            <tr><td colspan="5" style="text-align:center;color:var(--fg2);padding:24px;">Queue trống — thêm video bên trên</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💻</span> CLI — Scheduler</div>
+      <pre># Lần đầu — setup OAuth (cần TikTok Developer App)
+python3 tiktok_scheduler.py auth
+
+# Thêm vào queue
+python3 tiktok_scheduler.py add video.mp4 \
+  --title "Caption #hashtag" \
+  --time "2024-12-25 18:00" \
+  --privacy PUBLIC_TO_EVERYONE
+
+# Xem queue
+python3 tiktok_scheduler.py list
+
+# Chạy scheduler liên tục (giữ chạy nền)
+python3 tiktok_scheduler.py run
+
+# Đăng ngay lập tức
+python3 tiktok_scheduler.py post video.mp4 --title "Caption"</pre>
+    </div>
+  </div>
+
+  <!-- ══ SETUP PANEL ══ -->
+  <div class="panel" id="tab-setup">
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> Tải Về — Python Tools</div>
+      <div style="font-size:0.82rem; color:var(--fg2); margin-bottom:14px; line-height:1.6;">
+        Ba file Python dưới đây chạy độc lập, không cần cài thêm thư viện ngoài (dùng stdlib + urllib). Yêu cầu Python 3.8+.
+      </div>
+      <div class="dl-files">
+        <div class="dl-item">
+          <div class="dl-icon">⬇</div>
+          <div class="dl-info">
+            <div class="dl-name">tiktok_downloader.py</div>
+            <div class="dl-desc">Tải video không watermark — đơn lẻ hoặc batch từ file txt</div>
+          </div>
+          <button class="copy-btn" onclick="copyFilename('tiktok_downloader.py', this)">📋 Copy tên</button>
+        </div>
+        <div class="dl-item">
+          <div class="dl-icon">📊</div>
+          <div class="dl-info">
+            <div class="dl-name">tiktok_analytics.py</div>
+            <div class="dl-desc">Phân tích account — views, likes, hashtag, top video — xuất JSON/CSV</div>
+          </div>
+          <button class="copy-btn" onclick="copyFilename('tiktok_analytics.py', this)">📋 Copy tên</button>
+        </div>
+        <div class="dl-item">
+          <div class="dl-icon">🗓</div>
+          <div class="dl-info">
+            <div class="dl-name">tiktok_scheduler.py</div>
+            <div class="dl-desc">Đăng video theo lịch qua TikTok Content Posting API</div>
+          </div>
+          <button class="copy-btn" onclick="copyFilename('tiktok_scheduler.py', this)">📋 Copy tên</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🚀</span> Cài Đặt Nhanh</div>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <div class="step-title">Kiểm tra Python</div>
+            <div class="step-desc">Mở Terminal (Mac/Linux) hoặc Command Prompt (Windows), gõ:</div>
+            <pre>python3 --version   # cần 3.8 trở lên</pre>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <div class="step-title">Lưu 3 file Python</div>
+            <div class="step-desc">Yêu cầu Claude gửi file <code>tiktok_downloader.py</code>, <code>tiktok_analytics.py</code>, <code>tiktok_scheduler.py</code> — lưu vào cùng 1 thư mục, ví dụ <code>~/tiktok-tools/</code>.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <div class="step-title">Dùng Downloader + Analytics ngay</div>
+            <div class="step-desc">Hai tool này không cần cấu hình gì thêm:</div>
+            <pre>cd ~/tiktok-tools
+python3 tiktok_downloader.py https://vm.tiktok.com/XXXXX
+python3 tiktok_analytics.py --user @username</pre>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <div class="step-title">Setup Scheduler (cần TikTok Developer App)</div>
+            <div class="step-desc">
+              Vào <a href="https://developers.tiktok.com" target="_blank" rel="noopener">developers.tiktok.com</a> → tạo app → bật <strong>Content Posting API</strong>.<br>
+              Lấy Client Key và Client Secret, rồi chạy:
+            </div>
+            <pre>python3 tiktok_scheduler.py auth</pre>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <div class="step-title">iOS — xem video đã tải</div>
+            <div class="step-desc">
+              Video .mp4 tải về hoàn toàn tương thích iOS. Chuyển sang iPhone qua:<br>
+              • <strong>AirDrop</strong>: kéo file vào AirDrop trong Finder<br>
+              • <strong>iCloud Drive</strong>: lưu vào thư mục iCloud, tự đồng bộ<br>
+              • <strong>Google Drive / Dropbox</strong>: upload rồi xem trên iOS app
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">ℹ</span> Lưu Ý</div>
+      <div style="font-size:0.82rem; color:var(--fg2); line-height:1.8;">
+        • Downloader dùng API công khai của <strong>tikwm.com</strong> — không cần tài khoản TikTok<br>
+        • Chỉ tải video <strong>public</strong> — video private/followers-only không tải được<br>
+        • Scheduler yêu cầu TikTok Developer App và tài khoản Creator/Business<br>
+        • Dùng cho mục đích cá nhân và nội dung bạn có quyền sử dụng<br>
+        • Rate limit: batch downloader tự động nghỉ 2 giây giữa các video
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ── Tab navigation ──
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Downloader ──
+let currentVideoData = null;
+
+async function fetchVideoInfo() {
+  const url = document.getElementById('dl-url').value.trim();
+  if (!url) return showResult('dl-result', '⚠ Nhập URL TikTok trước.', 'error');
+
+  setLoading('dl-fetch-btn', true);
+  showProgress('dl-progress', 'Đang lấy thông tin video...');
+  hideEl('video-info-card');
+  hideEl('dl-result');
+
+  try {
+    const data = await tikwmFetch(url);
+    currentVideoData = data;
+    fillVideoInfo(data, url);
+    setProgress('dl-progress', 100, 'Xong!');
+    setTimeout(() => hideEl('dl-progress'), 800);
+    showEl('video-info-card');
+  } catch (e) {
+    setProgress('dl-progress', 0, '');
+    hideEl('dl-progress');
+    showResult('dl-result', '❌ Lỗi: ' + e.message, 'error');
+  } finally {
+    setLoading('dl-fetch-btn', false);
+  }
+}
+
+async function tikwmFetch(url) {
+  // Proxy qua allorigins để tránh CORS trong browser
+  const target = 'https://api.tikwm.com/api/';
+  const body = new URLSearchParams({ url, hd: '1' });
+  const proxyUrl = 'https://api.allorigins.win/post?url=' + encodeURIComponent(target);
+
+  // Thử direct trước
+  try {
+    const r = await fetch(target, {
+      method: 'POST',
+      body,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    });
+    const json = await r.json();
+    if (json.code === 0) return json.data;
+    throw new Error(json.msg || 'API error');
+  } catch (e) {
+    // Browser block CORS — hướng dẫn dùng CLI
+    throw new Error('Browser bị chặn CORS. Dùng Python CLI trên PC để tải trực tiếp.\n\npython3 tiktok_downloader.py ' + url);
+  }
+}
+
+function fillVideoInfo(data, url) {
+  const author = data.author?.unique_id || 'unknown';
+  document.getElementById('vi-author').textContent = '@' + author;
+  document.getElementById('vi-title').textContent = data.title || '(không có caption)';
+  document.getElementById('vi-views').textContent = fmt(data.play_count);
+  document.getElementById('vi-likes').textContent = fmt(data.digg_count);
+  document.getElementById('vi-comments').textContent = fmt(data.comment_count);
+  document.getElementById('vi-duration').textContent = (data.duration || 0) + 's';
+}
+
+function downloadVideo(quality) {
+  if (!currentVideoData) return;
+  const url = quality === 'hd' ? (currentVideoData.hdplay || currentVideoData.play) : currentVideoData.play;
+  if (!url) return showResult('dl-result', '❌ Không có URL ' + quality.toUpperCase(), 'error');
+
+  // Browser không thể download từ external URL trực tiếp do CORS
+  // Hướng dẫn dùng CLI
+  const videoUrl = document.getElementById('dl-url').value.trim();
+  showResult('dl-result',
+    `ℹ Browser không thể tải trực tiếp do TikTok CDN chặn CORS.\n\nDùng Python CLI:\n\npython3 tiktok_downloader.py "${videoUrl}" --out ~/Downloads`,
+    'success'
+  );
+}
+
+function copyVideoLink() {
+  const url = document.getElementById('dl-url').value.trim();
+  navigator.clipboard.writeText(url).catch(() => {});
+  showResult('dl-result', '✓ Đã copy URL vào clipboard.', 'success');
+}
+
+// ── Analytics ──
+async function runAnalytics() {
+  const user = document.getElementById('ana-user').value.trim().replace(/^@/, '');
+  if (!user) return alert('Nhập username trước');
+
+  const btn = event.target;
+  setLoading2(btn, true);
+  document.getElementById('ana-results').hidden = true;
+
+  try {
+    const data = await tikwmGet('user/posts', { unique_id: user, count: parseInt(document.getElementById('ana-limit').value) });
+    renderAnalytics(user, data);
+  } catch (e) {
+    alert('Lỗi: ' + e.message + '\n\nDùng Python CLI:\npython3 tiktok_analytics.py --user @' + user);
+  } finally {
+    setLoading2(btn, false);
+  }
+}
+
+async function tikwmGet(endpoint, params) {
+  const url = 'https://api.tikwm.com/api/' + endpoint + '?' + new URLSearchParams(params);
+  try {
+    const r = await fetch(url);
+    const json = await r.json();
+    if (json.code === 0) return json.data;
+    throw new Error(json.msg || 'API error');
+  } catch (e) {
+    throw new Error('CORS block — dùng Python CLI');
+  }
+}
+
+function renderAnalytics(user, data) {
+  const videos = data.videos || [];
+  document.getElementById('ana-username').textContent = '@' + user;
+
+  const totalViews = videos.reduce((s, v) => s + (v.play_count || 0), 0);
+  const totalLikes = videos.reduce((s, v) => s + (v.digg_count || 0), 0);
+  const totalComments = videos.reduce((s, v) => s + (v.comment_count || 0), 0);
+  const engRate = totalViews ? ((totalLikes + totalComments) / totalViews * 100) : 0;
+
+  document.getElementById('ana-stats').innerHTML = `
+    <div class="stat-tile"><div class="stat-label">Video</div><div class="stat-val">${videos.length}</div></div>
+    <div class="stat-tile"><div class="stat-label">Total Views</div><div class="stat-val red">${fmt(totalViews)}</div></div>
+    <div class="stat-tile"><div class="stat-label">Total Likes</div><div class="stat-val teal">${fmt(totalLikes)}</div></div>
+    <div class="stat-tile"><div class="stat-label">Engagement</div><div class="stat-val green">${engRate.toFixed(2)}%</div></div>
+    <div class="stat-tile"><div class="stat-label">Avg Views</div><div class="stat-val">${videos.length ? fmt(Math.round(totalViews/videos.length)) : '—'}</div></div>
+    <div class="stat-tile"><div class="stat-label">Avg Likes</div><div class="stat-val">${videos.length ? fmt(Math.round(totalLikes/videos.length)) : '—'}</div></div>
+  `;
+
+  // Hashtag freq
+  const freq = {};
+  videos.forEach(v => {
+    (v.title || '').match(/#(\w+)/g)?.forEach(tag => {
+      const t = tag.slice(1).toLowerCase();
+      freq[t] = (freq[t] || 0) + 1;
+    });
+  });
+  const topTags = Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0,10);
+  if (topTags.length) {
+    document.getElementById('ana-hashtags').innerHTML = `
+      <div style="font-weight:600;font-size:0.85rem;margin-bottom:10px;">Top Hashtags</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${topTags.map(([t,c]) => `<span style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:0.75rem;">#${t} <strong style="color:var(--accent2)">${c}</strong></span>`).join('')}
+      </div>
+    `;
+  }
+
+  // Top videos
+  const top = [...videos].sort((a,b) => (b.play_count||0)-(a.play_count||0)).slice(0,5);
+  document.getElementById('ana-top-vids').innerHTML = `
+    <div style="font-weight:600;font-size:0.85rem;margin:14px 0 10px;">Top 5 Video</div>
+    ${top.map((v,i) => `
+      <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:0.75rem;color:var(--fg2);width:16px;text-align:center;flex-shrink:0;">${i+1}</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v.title || '(no caption)'}</div>
+          <div style="font-size:0.7rem;color:var(--fg2);margin-top:2px;">👁 ${fmt(v.play_count)} · ❤ ${fmt(v.digg_count)}</div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+
+  document.getElementById('ana-results').hidden = false;
+}
+
+async function analyzeVideo() {
+  const url = document.getElementById('ana-video-url').value.trim();
+  if (!url) return;
+  alert('Phân tích video đơn lẻ — dùng CLI:\n\npython3 tiktok_analytics.py --video "' + url + '"');
+}
+
+// ── Scheduler (UI only — CLI thực thi) ──
+let queueData = loadQueue();
+
+function loadQueue() {
+  try {
+    return JSON.parse(localStorage.getItem('tiktok_queue') || '[]');
+  } catch { return []; }
+}
+function saveQueue() {
+  try { localStorage.setItem('tiktok_queue', JSON.stringify(queueData)); } catch {}
+}
+
+function renderQueue() {
+  const tbody = document.getElementById('queue-tbody');
+  if (!queueData.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--fg2);padding:24px;">Queue trống — thêm video bên trên</td></tr>';
+    return;
+  }
+  tbody.innerHTML = queueData.map((e, i) => `
+    <tr>
+      <td style="font-size:0.8rem;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${e.path}">${e.path.split('/').pop().split('\\').pop()}</td>
+      <td style="font-size:0.78rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${e.title}">${e.title}</td>
+      <td style="font-size:0.78rem;white-space:nowrap;">${e.time}</td>
+      <td><span class="badge badge-${e.status}">${e.status}</span></td>
+      <td><button class="copy-btn" onclick="removeQueue(${i})">✕</button></td>
+    </tr>
+  `).join('');
+}
+
+function addToQueue() {
+  const path = document.getElementById('sch-path').value.trim();
+  const title = document.getElementById('sch-title').value.trim();
+  const time = document.getElementById('sch-time').value;
+  if (!path || !title) return alert('Nhập đường dẫn và caption trước');
+
+  const entry = {
+    id: Math.random().toString(36).slice(2,10),
+    path,
+    title,
+    time: time ? new Date(time).toLocaleString('vi-VN') : 'Ngay bây giờ',
+    privacy: document.getElementById('sch-privacy').value,
+    status: 'pending',
+  };
+  queueData.push(entry);
+  saveQueue();
+  renderQueue();
+
+  // CLI command to run
+  const timeStr = time ? new Date(time).toISOString().slice(0,16).replace('T',' ') : '';
+  const cmd = `python3 tiktok_scheduler.py add "${path}" --title "${title}"${timeStr ? ' --time "'+timeStr+'"' : ''} --privacy ${entry.privacy}`;
+  alert('✓ Đã thêm vào queue!\n\nChạy lệnh này để thêm vào scheduler thật:\n\n' + cmd);
+}
+
+function postNow() {
+  const path = document.getElementById('sch-path').value.trim();
+  const title = document.getElementById('sch-title').value.trim();
+  if (!path || !title) return alert('Nhập đường dẫn và caption trước');
+  alert('Đăng ngay — chạy lệnh:\n\npython3 tiktok_scheduler.py post "' + path + '" --title "' + title + '" --privacy ' + document.getElementById('sch-privacy').value);
+}
+
+function removeQueue(i) {
+  queueData.splice(i, 1);
+  saveQueue();
+  renderQueue();
+}
+
+// ── Setup ──
+function copyFilename(name, btn) {
+  navigator.clipboard.writeText(name).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Copy tên'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {});
+}
+
+// ── Utilities ──
+function fmt(n) {
+  if (!n && n !== 0) return '—';
+  if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
+  return n.toLocaleString();
+}
+function showResult(id, msg, type) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'result-box ' + (type || '');
+  el.hidden = false;
+}
+function showEl(id) { document.getElementById(id).hidden = false; }
+function hideEl(id) { document.getElementById(id).hidden = true; }
+function setLoading(id, on) {
+  const btn = document.getElementById(id);
+  btn.disabled = on;
+  btn.textContent = on ? '⏳ Đang lấy...' : '🔍 Lấy thông tin';
+}
+function setLoading2(btn, on) {
+  btn.disabled = on;
+  if (on) btn.dataset.orig = btn.textContent;
+  btn.textContent = on ? '⏳ Đang phân tích...' : (btn.dataset.orig || '📊 Phân tích');
+}
+function showProgress(id, label) {
+  document.getElementById(id).classList.add('show');
+  document.getElementById('dl-progress-label').textContent = label;
+  document.getElementById('dl-fill').style.width = '0%';
+  animateProgress();
+}
+function animateProgress() {
+  let w = 0;
+  const fill = document.getElementById('dl-fill');
+  const t = setInterval(() => {
+    w = Math.min(w + Math.random() * 15, 90);
+    fill.style.width = w + '%';
+    if (w >= 90) clearInterval(t);
+  }, 200);
+}
+function setProgress(id, pct, label) {
+  document.getElementById('dl-fill').style.width = pct + '%';
+  document.getElementById('dl-progress-label').textContent = label;
+}
+
+// Init
+renderQueue();
+// Set default datetime to 1h from now
+const dtInput = document.getElementById('sch-time');
+const now = new Date(Date.now() + 3600000);
+dtInput.value = now.toISOString().slice(0,16);
+</script>
+
+</body></html>
